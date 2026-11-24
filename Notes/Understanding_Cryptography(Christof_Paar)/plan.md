@@ -1,1 +1,4 @@
-So notes are initially seperated into lecture and textbook (according to their source) and they'll be converged together at a later time if I am not too lazy
+- Every Monday will be "Crypto Monday" where I'll takes notes on each chapter of the textbook
+    - Exercises should be done within the following week
+    - (Abandoning lectures because I found that textbook is both easier to understand and take notes on)
+
