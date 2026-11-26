@@ -179,3 +179,128 @@ graph TD;
     - Attacking:
         1. Keyspace is only slightly bigger than Shift thus bruteforce is still viable
         2. Letter frequency analysis
+## Stream Ciphers
+```mermaid
+graph TD;
+    Cryptography-->SC[Symmetric Ciphers];
+    Cryptanalysis-->AC[Asymmetric Ciphers];
+    Cryptanalysis-->Protocols;
+    SC-->BC[Block Ciphers];
+    SC-->SCi[Stream Ciphers <- We are here];
+``` 
+- The difference between block ciphers and stream ciphers is how many bits we want to encrypt at a time (aka width)
+- Stream ciphers encrypt bits individually by adding a bit from the key stream to a bit in the plaintext
+    - Synchronous stream ciphers -> key stream depends solely on the key
+        - > Most practical stream ciphers are synchronous
+    - Asychronous stream ciphers -> key stream depends on key and and ciphertext
+- Block ciphers encrypt an entire **block** of bits at a time
+    - Encryption of bits in a block depends on the other bits in the same block
+    - Vast majority of block ciphers typically have block length of 128bits (like AES), 64bits (like DES or 3DES)
+- Facts:
+    - Block cipher is often better than stream cipher in encrypting computer communication over the internet
+    - Stream ciphers tend of be small and fast and thus are usually used in resource limited device
+    - Stream ciphers tend to be more efficient (use fewer gates) than block ciphers
+        - Note: block ciphers are also very efficient in software and block ciphers like PRESENT is very efficient in hardware
+
+- Definition: Stream Cipher
+    - Let $x_i,y,s_i\in{0,1}$
+    - **Encryption**: $y_i=e_{si}(x_i)\equiv{x_i+s_i\mod{2}}$
+    - **Decryption**: $x_i=d_{si}(y_i)\equiv{y_i+s_i\mod{2}}$
+- **Why Encryption and Decryption the same?**
+    - $d_{si}(y_i)\equiv{y_i+s_i\mod{2}}$
+        - $\equiv{(x_i+s_i)+s_i\mod{2}}$
+        - $\equiv{x_i+2s_i\mod{2}}$
+        - $\equiv{x_i\mod{2}}$
+        - Decryption produces $x_i$ from Encryption
+- **Why modulo 2 addition?**
+    - Because of One-Time Pad (covered couple lines after this)
+    - It allows us to treat the arithmetic modulo as a boolean function
+        - Modulo 2 addition is equivalent to XOR which is an important part of Cryptography
+            - XOR is balanced meaning it for any value of plaintext x then key y is perfectly balanced (50/50 in {1,0}) (if it is random)
+            - XOR is also invertible
+        - Truth table: Stream Cipher (note: 1 & 0 are **equivalent** to any other value of $s_i$ or $x_i$):
+            - | $x_i$ | $s_i$ | $y_I\equiv{x_i+s_i\mod{2}}$ |
+|-------|-------|-----------------------------|
+| 0     | 0     | 0                           |
+| 0     | 1     | 1                           |
+| 1     | 0     | 1                           |
+| 1     | 1     | 0                           |
+        - Truth Table: XOR
+            - | $x$ | $y$ | XOR($x$, $y$) |
+|-----|-----|---------------|
+| 0   | 0   | 0             |
+| 0   | 1   | 1             |
+| 1   | 0   | 1             |
+| 1   | 1   | 0             |
+- **What is the keystream?**
+    - The generation of values $s_i$
+    - The cipher relies entirely on the keystream
+    - Key stream bits $s_i$ are not the key by themselves
+    - > **The creation of keystreams are the main purpose of different stream ciphers**
+        - The main requirement is that it must appear as random digits which is where RNG comes in
+
+- Random Number Generators (RNG)
+    - Two types:
+        1. True RNG (TRNG) 
+            - Outputs can't be reproduced
+            - Chance of successfully reproducing are generally really big        
+        2. PsuedoRNG (PRNG)
+            1. General PRNG
+                - Initiated from a seed
+                - Generated recursively
+                    - Ex) $s_0 = seed$, $s_i+1 = f(s_i), i=0,1,2,...$
+                        - A generalization of this generator is (where t is a fixed value): $s_i+1 = f(s_i,s_i-1,...,s_{i-t})$
+                        - Popular Ex) Linear Congruential Generator:
+                            - $s_0 = seed$, $s_i+1\equiv{as_i+b\mod{m}, i=0,1,...}$
+                            - a, b, m are integer constants    
+                - PRNGs are not random and are completely deterministic
+                - It is commonly required that PRNG possess *good* statistical properties
+                    - i.e they approximate true random numbers
+                    - Mathematical tests (such as chi-square test) can verify the statisical behavior of a PRNG
+                - PRNG are used in many other applications outside of crypto (such as in simulations or VLSI chips)
+            2. Cryptographically Secure PRNG (CSPRNG)
+                - A special type of PRNG which is unpredictable
+                    - i.e it is computationally infeasable to calculate subsequent bits of a keystream
+                    - i.e there is no polynomial time algorithm which can calculate the next bits with more than a 50% chance of success
+                    - Also should be computationally infeasable to calculate previous bits
+                - CSPRNG is unique to Cryptography
+                    - Unpredictability is usually not needed in any other application
+                - PRNG v. CSPRNG
+                    - Nearly all PRNG were designed without the idea of being stream ciphers
+                    - CSPRNG are all designed to be stream cihpers
+    - The One-Time Pad
+        - "What if we use three types of RNG for the key stream?"
+        - Definition: Unconditional Security
+            - A cryptosystem is unconditionally secure if it can't be broken no matter the computional resources
+        - > Definition: One-Time Pad (OTP)
+            - A stream cipher for which
+                1. the key stream is generated by a TRNG
+                2. the key stream is known by the legitimate communicating parties
+                3. every key stream bit $s_i$ is used once (exchange keys again per use)
+            - Is unconditionally secure
+        - For each cipher bit the equation is:
+            - $y_0\equiv{x_0 + s_0\mod{2}}$
+            - $y_1\equiv{x_1 + s_1\mod{2}}$
+            - ...
+            - If an attacker knows the ciphertext, it'd still be impossible to to find $x$ as 0 & 1 are equally likely if $s$ comes from a TRNG else it isn't provably secure though may still be difficult to crack
+    - Practical Stream Ciphers
+        - Idea is to replace TRNG with a PRNG in which the key $k$ serves as the seed
+        - All known ciphers aren't unconditionally secure
+        - Definition: Computational Security
+            - A cryptosystem is computationally secure if the best algorithm for breaking it requires at least $t$ operations
+            - Definition is flawed as we cannot determine the *best* algorithm and thus it's best to which is *assumed* to be computationally secure (for symmetric, designers hope the complexity of any other attacks aren't better than an exhaustive search)
+        - **Building Key Streams from PRNGs**
+            - (Seems promising, but actually bad) idea: using a good PRNG w/ good statistical properties to generate the key stream
+            1. Assume a PRNG based on the linear congruential generator
+                - $s_0=$seed, $s_{i+1}\equiv{AS_i}+B\mod{m}, i=0,1,...$
+                - $s_i,A,B\in{0,1,...m-1}$
+                - Key = ($A$, $B$)
+            2. Alice can then encrypt $y_i\equiv{x_i+s_i}\mod2$
+            3. If Oscar were to get a hold of the first 3 bits of the plaintext and obviously he has the cipher text, he can then reverse it (because XOR) to get the first 3 bits of the key stream
+            4. With that information he can create 2 equations:
+                1. $s_2\equiv{AS_1+B\mod{m}}$
+                2. $s_3\equiv{AS_2+b\mod{m}}$
+            5. With these equations he can solve for A & B for the rest of the key stream and thus cracking the cipher
+                - Note: this problem is exactly why CSPRNG is created
+        - **Building Key Streams from CSPRNGs**
+            - CSPRNG ensures that the key stream is unpredictable aka given the first digits you can't compute the next digits  
