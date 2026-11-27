@@ -97,4 +97,85 @@
         - Servers may simply skip validation because it's not there
             - `<meta name="referrer" content="never">` -> Causes the page to drop the referer header
         - Can easily be circumvented depending on implementation
--  
+- Prototype Pollution
+    - A Javascript vulnerability which allows an attacker to add arbitrary properties to a global object prototypes that is possibly then inherited by children objects
+    - > **Isn't exploitable by itself**, only if application handles the property in an unsafe way
+    - Javascript objects are a collection of `key:value` pairs also known as "properties"
+        - Objects can be accessed using either dot or bracket notation `object.key` or `object['key']`
+        - Values may be functions/methods
+        - An object *literal* is an object created with curly brace syntax explicitly stating their properties
+        - > In Javascript nearly everything is an object
+    - Javascript prototypes link objects together in some way/form
+        - Javascript, by default, assigns new objects its own builtin prototypes
+            - Ex) Strings ("") are automatically assigned `String.prototype`
+            - Ex) Objects ({}) are automatically assigned `Object.prototype`
+            - Ex) Arrays ([]) are automatically assigned `Array.prototype`
+            - Ex) Nubmers (1) are automatically assigned `Number.prototype`
+            - Note: Objects (all of ^) inherit all properties of their assigned prototype
+        - > When referencing a property, Javascript engine looks at the object itself then its prototype
+        - Each prototype has its own prototype until the top level which is `Object.prototype`, whose prototype is just `null`
+            - Objects inherit properties all the way up the chain "prototype chain"
+        - `__proto__` is a special property which allows access to its prototype
+        - > It is possible to modify prototypes as any other object, though considered bad practice
+            - This modification is then passed on to children objects through prototypal inheritance
+    - This type of vulnerability typically arises when a function merges objects with user controlled properties with an existing object
+    - "Prototype pollution source" - Any input which allows poisoning of prototype objects with arbitrary properties
+        - URL - `?__proto__[object]=value`
+        - `JSON.parse()` - `JSON.parse({"__proto__":{"object":"value"}})`
+    - "Sink" - Javascript function/DOM element which allows arbitrary code execution
+    - "Exploitable gadget" - Any property passed through the sink w/o proper filtering or sanitization
+    - **Finding client-side protoype pollution gadgets** (I personally don't use this)
+        - It is reccomended by Portswigger to use DOM Invader, but can still be done manually
+        1. Sift through source code for properties used by the application or library it imports
+        2. Debug the script/pause execution through devtools
+        3. Enter this into the console & replace `YOUR-PROPERTY` with the property identified in step 1 
+
+    ```
+    Object.defineProperty(Object.prototype, 'YOUR-PROPERTY', {
+        get() {
+            console.trace();
+            return 'polluted';
+        }
+    })
+    ```
+        4. Let the executation continue
+        5. Look for stack trace in the console
+        6. Follow the trace & identify whether the property is passed to a sink
+        7. Repeat for any other possible properties
+    - Prototype Pollution via constructor
+        - > Every Javascript object also has a `constructor` property
+            - References the function used to create the object
+            - > Every function has a `prototype` property
+                - References the prototype assigned
+        - `.constructor.prototype` == `.__proto__`
+    - **Server-Side** Prototype Pollution
+        - Is more difficult to detect because of lack of source code, tools, and may be destructive to the web server
+        - Note: `for ... in` iterates all of an object's enumerable properties, this includes inherited properties from the prototype chain
+        - > Sometimes the polluted property may be reflected
+        - > Other times use techniques like status code override, JSON spaces override, or Charset override
+            - Status code override
+                - Certain servers may issue generic HTTP status, but their body reports the actual error
+                - We can attempt to pollute (depending on the framework) the `status` property to see if we're able to write properties 
+                - Note: For Node choose a status code between 400-599 else it defaults to 500
+                - Properties: `status`, `statusCode`
+            - JSON spaces override
+                - Certain frameworks allow the configuration of amount of JSON spaces used for indentation, many developers may leave this default
+                - (Same as status code override - 1. override code 2. see if it works)
+                - Properties `json spaces`
+            - Charset override
+                - Certain frameworks (specifically Express) either derive the encoding type to use from the request or defaults to UTF-8
+                - If we were to send the server UTF-7 text then modify the encoding with prototype injection to where the UTF-7 text is readable (e.g UTF-7: `+AGYAbwBv-`, UTF-8: `foo`) then prototype pollution exists
+            - > Central idea is simply look for other ways to reflect the prototype pollution in order the verify that it's working
+    - **RCE** via Prototype Pollution
+        - Node has many sinks, mainly in `child_process` module
+            - `child_process.fork` takes an options object of which `execArgv` is a property that can be modified
+            - `child_process.execSync` takes a string and executes it as a system command
+        - If the environment variable `NODE_OPTIONS` (property in `env` object) is undefined one may possible be able to control the values
+            - `--eval` is an option allowing arbitrary execution of Javascript code
+    - **Prevention**
+        1. Sanitize property keys
+        2. Prevent changes to prototype objects
+            - `Object.freeze(Object.prototype);`
+        3. Prevent objects from inheriting properties
+            - `let myObject = Object.create(null);`
+        4. Use better alternatives (e.g `Map` or `Set`)
