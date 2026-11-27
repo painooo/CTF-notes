@@ -166,3 +166,24 @@ add rsp, 8
         - Rightmost bits/bytes
         - Changes affect the number the last
 
+## Software Introspection
+- `objdump` - tool for disassembling a given binary
+    - `objdump -d -M intel` - disassemble into intel syntax
+    - `objdump` displays the raw bytes of each instruction along side human-readable ones
+    - With this we're able to see items we wouldn't have seen otherwise by running the binary
+- `strace` - traces the syscalls called & their parameters w/ the functionality of the Linux OS
+- GDB (GNU Debugger) - enables the close monitoring and introspection of another process
+    - Quit gdb w/ `quit` or `q`
+    - `starti` starts the program at the first instructions and pauses there
+    - `disassemble` `disas` - to disassemble to currently running code into asm
+    - `stepi` `si` - to only execute a single line of instruction
+    - Read values of registers by `print $<reg>` (e.g `print $rax`)
+    - Set values to registers by `set $<reg>` (e.g `set $rax = 5`)
+    - `x` - to examine memory (change format by appending `/<format>`)
+        - `x $rsp` - examines the memory @ $rsp
+        - `/a` - tells `x` to display the value as a memory address
+            - One is able to offset the address simply by adding to the address (e.g `x/a $rsp+8`)
+        - `/s` - tells `x` to display the value as a string
+        - `/d` - tells `x` to display the value as a decimal
+    - `int3` in an assembly binary pauses the program (known as the *breakpoint*)
+    - `run` `r` - runs the program, accepts arguments to be passed to the program, and allows redirection
