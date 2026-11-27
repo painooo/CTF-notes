@@ -127,4 +127,42 @@ add rsp, 8
 - Writing immediate values to memory requires specifying a size
     - mov DWORD ptr [rax], 0x1111
 
+## Bits, text, and numbers
+- Binary (base 2): 0, 1
+- Computers speak binary because of logic gates
+- We can use a base `2^x` to represent x digits at once
+    - Ex) Base 8 ($2^3$) - commonly prefixed with 0
+        - Can represent 101 as a single character
+    - Ex) Base 16 ($2^4$) - commonly prefixed with 0x
+        - Can represent 1101 (nibble) as a single character
+- Bits can be used to express text with encoding formats...
+    - ASCII (American Standard Code for Internet Exchange)
+    - UTF-8 (ASCII successor, 98% of the web)
+- Nibble: half a byte (4bits)
+- Byte: a grouping of bits
+    - Historically bytes are of different bit length
+    - Modern day bytes are typically just 8-bits
+- Word: a grouping of bytes
+    - The architecture defines the word *width*
+    - Half Word "word": 2 bytes (16bits)
+    - Double Word "dword": 4 bytes (32bits)
+    - Quad Word "qword": 8 bytes (64bits)
+- A 64-bit machine can reason up to 64 bits at a time
+    - In practice, there can be more
+    - 64bits can express a minimum of 0 and a maximum of $2^64 - 1$
+    - Integers overflow/wraps around if overflow or underflow
+        - Overflow/underflow bits do get placed in a special place
+- Negative numbers: two's complement
+    - Negative numbers are represented as the large positive numbers
+        - Ex) -1 == 255
+        - Ex) -2 == 254
+    - Arithmetic operations don't have to care about the sign
+    - Note: In 8bits the smallest signed number is -128 and largest is 127 as opposed to non-signed 0, 255
+- Anatomy of a Word
+    - MSB (Most Significant Bits/Bytes)
+        - Leftmost bits/bytes
+        - Changes affect the number the most
+    - LSB (Least Significant Bits/Bytes)
+        - Rightmost bits/bytes
+        - Changes affect the number the last
 
