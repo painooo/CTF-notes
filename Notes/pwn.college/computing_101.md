@@ -204,3 +204,31 @@ add rsp, 8
     - To fix the problem we use `rip` register (contains the address of the next instruction) and offset it by the location of the label to get the correct address
         - Ex) `lea rax, [rip+path]
         - Note: [rip+path] adds the delta of rip & path to rip
+## Control Flow : How to make decisions?
+- Binary code lives in memory
+- Instructions = Data (in assembly)
+- x86 is called a "variable width instruction set architecture" (i.e based on instruction, there will be different amount of bytes that will encode it)
+- ARM is fixed width
+- The CPU knowns which instruction to run because RIP points at where to execute
+- Instructions can be skipped with `jmp` which jumps to a label to continue execution
+    - Note: the label isn't assembled; it's just used as a helper
+- Instructons can be conditionally jumped (search the list up) which jumps based **rflags**
+- rflags can be updated with instruction `cmp` or `test`
+    - `cmp` performs sub & disards result
+    - `test` performs bitwise and & discards result
+    - Main conditional flags:
+        - Carry Flag - was there an extra bit?
+        - Zero Flag - was the result 0?
+        - Overflow Flag - did results wrap around?
+        - Signed Flag - was the result negative/signed?
+- Functions in assembly utilize `call` and `ret`
+    - `call` pushes the `rip` register and jumps to specified location
+    - `ret` pops the `rip` register off and jumps to it
+- Calling Conventions
+    1. Callee and caller functions must agree on argument passing (i.e which registers will be used for arguments?)
+        - Linux x86: push arguments (in reverse order), then call, finally return values in eax
+        - Linux amd64: rdi, rsi, rdx, rcx, r8, r9, return values in rax
+        - Linux arm: r0, r1, r2, r3, return values in r0
+    2. Certain registers should be protected (i.e calling a function promises that certain registers will be returned in same state found)
+        - Linux amd64: rbx, rbp, r12, r13, r14, r15
+
