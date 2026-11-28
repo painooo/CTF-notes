@@ -19,7 +19,6 @@
     - Typically the same size as the word width of the architecture
         - On 64-bit architecture, most registers will hold 64 bits
     - Can be accessed partially (syntax does reflect the history of the registers)
-        - [cheatsheet](https://ggbaker.ca/295/x86.html)
     - Operations:
         - > Note: data directly mentioned in an instruction is known as the immediate value
         - mov -> move data into a register (mov rax, 1)
@@ -183,7 +182,25 @@ add rsp, 8
         - `x $rsp` - examines the memory @ $rsp
         - `/a` - tells `x` to display the value as a memory address
             - One is able to offset the address simply by adding to the address (e.g `x/a $rsp+8`)
+            - Like `/x` but 8 bytes instead of 1
         - `/s` - tells `x` to display the value as a string
         - `/d` - tells `x` to display the value as a decimal
     - `int3` in an assembly binary pauses the program (known as the *breakpoint*)
     - `run` `r` - runs the program, accepts arguments to be passed to the program, and allows redirection
+
+## IO
+- System Calls
+    - An instruction which performs *calls* to the OS
+    - `syscall` triggers the system call specified by the value in rax
+    - Linux has over 300 system calls ([cheatsheet](https://im0use.github.io/2022/06/14/syscall-cheatsheeti))
+        - Manpages are a good source of documentation for such syscalls (man(2))
+        - Syscalls return values in the `rax` register 
+- Strings: a contiguous list of bytes in memory followed by a 0 byte
+- Arguments [cheatsheet](https://ggbaker.ca/295/x86.html) 
+- RIP Relative Addressing
+    - Assembly provides a directive `.asciz` which emits the bytes of a string along with the 0 byte at the end
+        - Use a label (e.g `path:`) to mark where those bytes start
+    - Historically, programs would be loaded into the same areas in memory which means that the address can be hardcoded and one would be able simply do `mov rdi, path`, but today programs need to be compiled to even be loaded into memory which means that the assembler won't know the correct value at the time of assembling
+    - To fix the problem we use `rip` register (contains the address of the next instruction) and offset it by the location of the label to get the correct address
+        - Ex) `lea rax, [rip+path]
+        - Note: [rip+path] adds the delta of rip & path to rip
