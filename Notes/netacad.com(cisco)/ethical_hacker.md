@@ -146,7 +146,17 @@
         9. Map the optimal state of operations (step 8) to proccesses (step 5)
         10. Create a gap analysis to determine what enhancements are needed for processes (step 5) to achieve optimal state (step 8)
 - PTES
-    - (Temporarily down)
+    - v1.0
+    - Sections:
+        1. Pre-engagement Interactions
+        2. Intelligence Gathering
+        3. Threat Modeling
+        4. Vulnerability Analysis
+        5. Exploitation
+        6. Post Exploitation
+        7. Reporting
+    - Purpose: to provide both business and security service providers a common language and scope for performing penetration testing
+    - PTES Technical Guidelines state tools
 - OWASP WSTG
     - v4.2
     - Five phases:
@@ -203,4 +213,19 @@
         - A North Korean State-Sponsored cyber threat group
         - The group found publicly available information and used the email addresses for phishing campaigns
 ## Module 1 - Continued
-- 
+- Lab Environments
+    - To practice skills
+    - To test tools
+    - Provides a space to experiment and can be reverted as needed
+    - Commonly created with virtual machines (VMs) in software like VMware Workstation or Virtual Box
+ - Penetration Testing Lab requirements/guidelines
+    - Closed network -> controlled access to and from lab environment and restricted access to internet
+    - Virtualized computing environment -> allows easy deployment and recovery
+    - Realistic environment -> lab should match as closely as possible to real environment
+    - Health monitoring -> must know why an error happens
+    - Sufficient hardware resources -> must ensure there's enough resources
+    - Multiple operating systems -> often one will be testing a finding from a different OS
+    - Duplicate tools -> validating a result from a tool by utilizing multiple different ones
+    - Practice targets -> to practice we need *practice targets*
+- (Skipped lab #3 & #4)
+## Module 2
