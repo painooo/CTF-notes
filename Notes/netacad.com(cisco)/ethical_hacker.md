@@ -70,3 +70,137 @@
     - Courses offered online on Udemy or Coursera
     - Cybersecurity institutes offer training courses
 ## Module 1 - Continued
+- Threat Actors (malicious attackers)
+    - Organized Crime: well funded & motivated groups who use any and all of the latest attack techniques for monetary gain
+    - Hacktivists: motivated to make a point, commonly done by stealing sensitive data to embarrass or financially affect a target
+    - State-Sponsored Attackers: cyber war and cyber esponiage; governments utilizing cyber attacks against opponents
+    - Insider Threats: a threat originating from inside; motiviations vary but commonly include revenge or money (sometimes it's just a mistake)
+- Methodologies
+    - Allow for systematic & organized ways to approach pentesting engagements
+    - Documenting approaches with methodologies and standards allows for accountability
+    - Prevents going off scope in a pentest
+    - Provides evidence that the methods are tried, true, and valid & provides documentation of methods (known methodologies are often used by many people)
+- Environmental considerations for different tests:
+    1. Network Infrastructure Tests
+        - Can focus on different things like..
+            - the actual network infrastructure: evaluating hardware & supporting resources (AAA servers and ISPs)
+            - the wireless infrastructure: evaluating security mechanisms & cryptographic methods
+    2. Application-Based Tests
+        - Testing for a wide range of weaknesses in applications
+            - Includes, but not limited to: misconfigurations, input validation vulns, injection vulns, and logic flaws
+        - Resource: Open Web Application Security Project (OWASP)
+    3. Penetration Testing in the Cloud
+        - Responsiblities regarding cloud security varies
+            - Security is the responsibility of both customer and provider
+                - Amazon has the [Shared Responsibility Model](https://aws.amazon.com/compliance/shared-responsibility-model/) which details this relationship in AWS
+                - Responsibilities often depends on the cloud model (SaaS, PaaS, IaaS)
+            - Responsibility must be worked out before a contact is signed
+        - Overall, one must ensure the CSP has the same layers of security (logical, physical, and administrative) as one would have for their own services
+        - It is important to understand what can and cannot be done
+            - Most CSPs have detailed guidelines (e.g [AWS](https://aws.amazon.com/security/penetration-testing/))
+- TIP: bug bounty programs allow for researchers and pentesters to recieve recognition (and sometimes monetary gains)
+    - BB allows for finding security vulnerabilities before threat actors do
+- Types of tests (perspective & amount of information given):
+    1. Unknown-Environment Test
+        - Tester has very limited information on the target
+            - Typically starts out with the tester gathering more information on the target
+        - Gives tester the perspective of what an actual attacker would have
+        - Also allows for defense exercises to happen
+    2. Known-Environment Test
+        - Tester has significant amount of information on the target
+        - Goal is to identify as many security holes as possible
+    3. Partially Known Environment Test
+        - Hybrid between known and unknown tests
+        - Tester has limited, but sufficient information on the target
+        - Gives tester the perspective of an attacker within a system
+- Common methodologies & standards
+    - [MITRE ATT&CK](https://attack.mitre.org): for learning about an adversary's tactics, techniques, and procedures (TTP)
+    - [OWASP WSTG](https://owasp.org/projects/web-security-testing-guide): comprehensive guide focused on web app testing
+    - [NIST SP 800-115](https://csrc.nist.gov/publications/detail/sp/800-115/final): guidelines for planning and conducting pentests (is considered industry standard)
+    - [OSSTMM](https://www.isecom.org/): presents repeatable and consistence security testing
+    - [PTES](http://www.pentest-standard.org): provides information on attacks & methods + latest tools available
+    - [ISSAF](https://untrustednetwork.net/files/issaf0.2.1.pdf): is historically influential (no longer maintained)
+#### Lab #2 - Compare Pentesting Methodologies
+- Current Date: 12/21/2026
+- OSSTMM
+    - v3, copyright 2010
+    - Developed by ISECOM who develops open, fact-based, neutral methodologies
+    - Primary Purpose: provide a scientific methodology for the accurate characterization of OpSec through examination and correlation in a consistent and reliable way
+    - Secondary Purpose: provide guidelines which allow an analyst to perform an OSSTMM certified audit
+        - Guidelines assure...
+            1. Test was conducted thoroughly
+            2. Test included all necessary channels
+            3. Posture of the test complies with law
+            4. Results are measurable in a quantifiable way
+            5. Results are consistent and repeatable
+            6. Results contain only fact derived from tests
+    - 10 steps of applying OSSTMM (w/ 4PP + Trifecta)
+        1. Passively collect data to comprehend target
+        2. Actively test operations by agitating operations beyond baseline
+        3. Analyze data recieved directly from operations tested
+        4. Analyze indirect data from resources and operators (workers/programs)
+        5. Correlate and reconcile intel from steps 3 & 4 to determine OpSec processes
+        6. Determine and reconcile errors
+        7. Derive metrics from both normal (1) and agitated (2) operations
+        8. Correlate and reconcile intel from normal and agitated oeprations to determine optimal level of protection and control
+        9. Map the optimal state of operations (step 8) to proccesses (step 5)
+        10. Create a gap analysis to determine what enhancements are needed for processes (step 5) to achieve optimal state (step 8)
+- PTES
+    - (Temporarily down)
+- OWASP WSTG
+    - v4.2
+    - Five phases:
+        1. Before Development Begins
+            - Define a systems development life cycle (SDLC)
+            - Review policies and standards
+            - Develop measurements, metric criteria, and ensure traceability
+        2. During Definition and Design
+            - Review security requirements
+            - Review design and architecture
+            - Create and review UML models
+            - Create and review threat models
+        3. During Development
+            - Code walkthrough (understand code structure)
+            - Code review (examine security risks)
+        4. During Deployment
+            - PenTest
+            - Configuration management test
+        5. During Maintenance and Operations
+            - Conduct operational management reviews
+            - Conduct periodic health checks
+            - Ensure change verification
+    - Purpose: to provide a framework of best practices used by pentesters all over the world
+    - Active test categories:
+        1. Information Gathering
+        2. Configuration and Deployment Management Testing
+        3. Identity Management Testing
+        4. Authentication Testing
+        5. Authorization Testing
+        6. Session Management Testing
+        7. Input Validation Testing
+        8. Testing for Error Handling
+        9. Testing for Weak Cryptography
+        10. Business Logic Testing
+        11. Client-side Testing
+        12. API Testing
+- MITRE ATT&CK
+    - v20.1
+    - Created out of the need to document adversary behaviors
+    - Common use cases:
+        1. Adversary Emulation
+        2. Red Teaming
+        3. Behavioral Analytics Development
+        4. Defensive Gap Asssessment
+        5. SOC Maturity Assessment
+        6. Cyber Threat Intelligence Enrichment
+    - Technology Domains:
+        1. Enterprise
+        2. Mobile
+        3. ICS
+    - What are the subcategories for **Gather Victim Identity Information**?
+        - Credentials, Email Addresses, and Employee Names
+    - Who is the Lazarus Group? How did they gather and use email addresses?
+        - A North Korean State-Sponsored cyber threat group
+        - The group found publicly available information and used the email addresses for phishing campaigns
+## Module 1 - Continued
+- 
