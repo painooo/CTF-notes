@@ -227,5 +227,11 @@
     - Multiple operating systems -> often one will be testing a finding from a different OS
     - Duplicate tools -> validating a result from a tool by utilizing multiple different ones
     - Practice targets -> to practice we need *practice targets*
+- Types of tools to use in lab:
+    - Network Infrastructure: traffic sniffing or manipulation, flooding network devices, or bypassing firewalls & IPSs
+        - Wireless: wireless encryption crackers, de-authorizing network devices, and man-in-the-middle attacks
+    - Applications: automated scanners or interception proxies
+    - Server & client environments: vulnerability scanners
+- Typically, one can recover a lab environment in case something breaks. But if it isn't possible then it is best to do a full backup of the system
 - (Skipped lab #3 & #4)
 ## Module 2
