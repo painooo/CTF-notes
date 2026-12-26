@@ -235,3 +235,242 @@
 - Typically, one can recover a lab environment in case something breaks. But if it isn't possible then it is best to do a full backup of the system
 - (Skipped lab #3 & #4)
 ## Module 2
+- Objectives:
+    1. Explain how governance, risk, compliance, and environmental factors in planning penetration testing
+    2. Create a penetration test scope and plan document that addresses organizational requirements for penetration testing services
+    3. Create your personal code of conduct to provide professionalism and integrity in your ethical hacking practice
+- Phase: planning -> most important, clearly define scope
+- <span style="color:red">Red team</span>: group of cybersecurity experts & penetration testers hired to mimic a real threat actor & reveal vulnerabilities + risks
+- <span style="color:blue">Blue team</span>: security team which defends against threats (SOC analyst, computer security incident response teams [CSIRTs], information security [InfoSec] teams, etc)
+- During planning one must address & understand..
+    1. The target audience
+    2. The rules of engagement
+    3. The communication escalation path and channels
+    4. The available resources and requirements
+    5. The overall budget for the engagement
+    6. Any *specific* disclaimers
+    7. Any technical constraints
+    8. The resources available for self as a pentester
+> Part of being an ethical hacker or pentester is to be familiar with relevant regulations
+- Regulation examples:
+    + [The Payment Card Industry Data Security Standard (PCI DSS)](https://www.pcisecuritystandards.org/): aims to secure the processing of credit card payments
+    + [Health Insurance Porability And Accountability Act of 1996 (HIPAA)](https://www.cdc.gov/phlp/php/resources/health-insurance-portability-and-accountability-act-of-1996-hipaa.html): created to simplify and standardize healthcare administrative processes, also protects individual's personal health information
+    + [Federal Risk and Authority Management Program (FedRAMP)](https://www.fedramp.gov/): provides a standardized approach to assessment and authorization of cloud services
+    > Many standards provide checklists with items to be assessed during engagements
+    
+    > One must also be familiar with privacy-related regulations like the **GDPR**
+    
+    > - There are also export control restrictions one should be aware about
+    > - Wassenaar Arrangement: export control for conventional arms, dual-use goods, and technologies
+    > - Certain tools, software, or hardware can be considered arms and thus be restricted or controlled
+- Financial Sector:
+    - Contrary to popular belief money isn't the most valuable asset of financial service institutes, instead it's actually **customer and transactional information** for they have to establish & maintain trust between itself and its community
+    - Applicable regulations (just a few):
+        1. Title V, Section 501(b) of the Gramm-Leach-Bliley Act (GLBA) and the corresponding interagency guidelines
+        2. The Federal Financial Institutions Examination Council (FFIEC)
+        3. The Federal Deposit Insurance Corporation (FDIC) Safeguards Act and Financial Institutions Letters (FILs)
+        4. The New York Department of Financial Services Cybersecurity Regulation (NY DFS Cybersecurity Regulation; 23 NYCRR Part 500)
+        > Compliance with regulations like NYCRR & GLBA is mandatory
+    - [GLBA](https://www.ftc.gov/tips-advice/business-center/privacy-and-security/gramm-leach-bliley-act)
+        - applies to institutions whose business engages significantly in financial activities (such as)
+            - Check-cashing businesses
+            - Payday lenders
+            - Mortgage brokers
+            - Nonbank lenders (i.e automobile dealers offering financial services)
+            - Technology vendors providing loans
+            - Educational institutions providing financial aid
+            - Debt collectors
+            - Real estate settlement service providers
+            - Personal property or real astate appraisers
+            - Retailers w/ branded credit cards
+            - Professional tax preparers
+            - Courier services
+        - FTC enforces GLBA due to the wide range of businesses it covers
+    - [NY DFS Cybersecurity Regulation](https://www.dfs.ny.gov/cybersecurity): requires applicable entities to perform security pentesting and vulnerability assessments periodically
+- Healthcare Sector:
+    - On 02/20/2003, the HIPAA Security Rule was published, requiring both technical and nontechnical safeguards in place to protect electronic health information
+        - 02/16/2006 - the corresponding HIPAA Security Enforcement Final Rule was released
+        - 2009 - Health Information Technology for Economic and Clinical Act (HITECH Act) & Breach Notification Rule
+        - 2013 - Modification to HIPAA rules under the HITECH act & Genetic Information Nondiscrimination Act
+    - HIPAA Security Rule focuses on protecting electronic protected health information (ePHI), which is defined as individually identifiable health information (IIHI) stored or transmitted electronically
+    - HIPAA Security Rule applies to..
+        - Healthcare Providers: person or organization that provides medical services
+        - Health Plan: an entity which provides payment for medical services (i.e Medicaid)
+        - Healthcare Clearinghouse: an entity which processes nonstandard health information into standard health information
+        - Business Associates: people or organizations whose activities involve the use of PHI
+    - [HHS's Cybersecurity Guidance](https://www.hhs.gov/hipaa/for-professionals/security/guidance/cybersecurity/index.html)
+    - [HHS's HIPAA Security Rule Guideline](https://www.hhs.gov/hipaa/for-professionals/security/guidance/index.html)
+- [Payment Card Industry Data Security Standard (PCI DSS)](https://www.pcisecuritystandards.org/)
+    - To protect cardholders from personal information misuse and minimize payment card channel loss, major payment card brands formed the Payment Card Industry Security Standards Council (PCI SSC) who developed the PCI DSS
+    - PCI DSS applies to any organizations and system components who handles payment card data or those that affects the security of payment card data
+        - System components: any network, server, or application that is included or connected to the cardholder data environment (definition below)
+        - Organizations who utilize a third party is fully responsible to ensuring the third party is compliant
+        - Payment card brands have the ability to impose fines or penalties against those non-compliant with the PCI DSS
+    - Terms ([full list](https://listings.pcisecuritystandards.org/documents/PCI_DSS_Glossary_v3-2.pdf)):
+        - Acquirer ("merchant bank" | "acquiring bank" | "acquiring financial institute") - an entity that processes payment card transactions for merchants
+        - ASV (Approved Scanning Vendor) - PCI SSC approved company which provides external vulnerability scanning services
+        - Merchant - any entity which accepts payment cards of any member of the PCI SSC (can also be a service provider like ISPs)
+        - PAN (Primary Account Number) - unique payment card number which identifies issuer + cardholder (up to 19 digits)
+        - Payment Brand - brands like Visa, Mastercard, or Discover
+        - PCI Forensic Investigator (PFI) - people trained and certified to investigate and contain information relating to cybersecurity incidents
+        - Qualified Security Assessor (QSA) - individual trained and certified to carry out PCI DSS assessments
+        - Service Provider - entity, which is not a payment brand, directly involved in handling cardholder data (i.e ISPs)
+    - Account data = cardholder data + authentication data
+        - Cardholder data:
+            - Primary account number (PAN)
+            - Cardholder name
+            - Expiration date
+            - Service code
+        - Authentication data:
+            - Full magetic stripe data or equivalent on chip
+            - CAV2/CVC2/CVV2/CID
+            - PINs/PIB Blocks
+    - Cardholder data environment: people, processes, and technology which handles cardholder data or authentication data
+    > - The PAN is what determines if the PCI DSS is applied
+            - PCI DSS is applied if and only if PAN is stored, processed, or transmitted
+            - If other (cardholder data) components are with stored, processed, or transmitted with PAN or are in the cardholder data environment then they too must be protected
+            - PCI DSS states the PAN must be in encrypted format
+    - Luhn algorithm/formula:
+        - Created by Hans Peter Luhn in 1954
+        - Industry algorithm for validating identification numbers, International Mobile Equipment Identity (IMEI) numbers, etc
+        - Is based on the modulo arithmetics and digital roots
+        - Utilizes modulo-10 arithmetics
+    - Elements of a credit card:
+        - Front:
+            - Embedded microchip (contains same information as magnetic stripe)
+            - PAN
+            - Expiration date
+            - Cardholder name
+        - Back:
+            - Magnetic stripe (mag stripe) (authentication & authorization stripe) 
+            - CAV2/CVC2/CVV2/CID (aka security codes)
+- Key Technical Elements in Regulations:
+    1. Data Isolation
+        - Implement seperate, isolated networks for certain purposes
+    2. Password Management
+        - Includes configuration management
+        - States how passwords should be managed (aka password length, complexity, MFA, etc)
+    3. Key Management
+        - The key in cryptography is similar to the username/password in the login
+        - Keys must be strong & should be easily discoverable
+        - NIST SP 800-57: Recommendations for Key Management
+        - [NIST's general guidance](https://csrc.nist.gov/projects/key-management/key-management-guidelines)
+> **One should be aware of local restrictions & must always have clear documentation from the client**
+- As part of pre-engagement one should identify testing constraints (including tool restrictions)
+    - It is best to clearly communicate these constraints with appropriate stakeholders
+- Legal concepts:
+    - Service-level agreement (SLA): well-documented expectation or constraint related to the max/min performance measures
+    - Confidentiality: how should confidential data be handled? (One must both discuss and agree on the approach)
+    - Statement of work (SOW): a document that specifies activities to be performed during pentesting (can be standalone or part of MSA)
+    - Master service agreement (MSA): documents used to quickly negotiate work to be performed (MSA means that same terms don't have to be renegotiated)
+    - Non-disclosure agreement (NDA): what can and can't be disclosed
+        - Unilateral NDA: one party discloses information to another
+        - Bilateral NDA: both parties disclose information to one another
+        - Multilateral NDA: >2 parties where at least 1 is disclosing information
+        - All information must be kept to, and only to the parties involved
+- Contracts: the **most important** document in pentesting
+    - Contracts specify terms of an agreements (how much one will be paid?, what services will be performed?)
+    - Contracts must be very specific and legal advice from lawyers are recommended for any contract
+    - Signatures from proper signing authorities must be obtained
+    - If necessary, one should be written authorization from third-parties
+- Disclaimers
+    - One may want to add disclaimers to both pre-engagement documentation and in the final report
+    - One may specify the pentest was done on a certain date (after all, technology is always changing)
+    - One may also want to specify that the pentest is only intended to provide documentation
+    - Pentesting reports cannot protect against personal or business losses
+    - You or your organization does not provide warrenties, representations, or legal certifications regarding applications or systems tested
+    - (One may hire a lawyer as needed)
+#### Lab #5 - Compliance Requirements and Local Restrictions
+- Pentesting Consulting Company #1
+    - Name: RAPID7
+    - Site: [https://www.rapid7.com/](https://www.rapid7.com/)
+    - Compliance:
+        - SOC2 Type II: specifies how organizations should protect customer data
+        - GDPR: privacy regulation in the EU
+        - EU-US, Swiss-US, UK Extension to EU-US Data Privacy Framework: describes principles & procedures for protection of data transferred between authorities
+        - AWS Security Competency: to achieve this the organization must have expertise in AWS
+        - ISO 27001: specifies the establishment, implementation, maintenance, and improvement of information security management systems (ISMS)
+        - ISO/IEC 42001: specifies the establishment, implementation, ... of AI management systems (AIMS)
+        - C5: defines minimum requirements for secure cloud computing
+    - Knowledge resources
+        - Blog
+        - Webinars
+        - Resource library
+        - Cybersecurity fundamentals
+        - Vulnerability & exploit DB
+        - Threat research
+        - Product documentations & extensions
+    - Customers (3):
+        1. British Land
+        2. AAA
+        3. MODINE
+    - Awards/Recognitions:
+        - CRN's Security 100 (2026)
+        - The Stevie Awards (2026)
+        - Best Places to Work (2026)
+        - Greatest Workplaces for Culture, Belonging and Community (2026)
+        - #6 Best Places to Work by BBJ (2025)
+        - Top Score of 100 in Corporate Equality Index (2025)
+        - Development Team of the Year (2025)
+        - Cybersecurity Team of the Year (2025)
+        - Managed Security Aware (2025)
+- Pentesting Consulting Company #2
+    - Name: Cobalt
+    - Site: [https://www.cobalt.io/](https://www.cobalt.io/)
+    - Compliance:
+        - SOC 2 Type II
+        - ISO 27001:2022
+        - CREST: specifies standards for "Cyber Assurance", "Cyber Threat Intelligence", "Incident Exercising", "Incident Response", "Penetration Testing", etc
+        - CSA STAR Level 1: species an industry accepted way to document security controls in cloud
+    - Knowledge resources
+        - Resource library
+        - Blog
+        - Demo center
+        - Webinars
+        - Learning center
+        - Pentesting reports
+        - Policies
+        - Privacy documentatino
+    - Customers (3):
+        1. Audiomob
+        2. Quinyx
+        3. GRIDTECH STARTUP
+    - Awards/Recognitions:
+        - Leader in GigaOm Radar for Penetration Testing
+        - Intellyx recognized disruptive, enterprise-relevant technology vendor
+        - Pentesting Solution of the Year (2025)
+        - Winner in Continous Exposure Management
+        - Global InfoSec Awards Recipient
+        - ...
+- Pentesting Consulting Company #3
+    - Name: Fortra
+    - Site: [https://www.fortra.com/](https://www.fortra.com/)
+    - Compliance:
+        - GDPR: EU Privacy Regulations
+        - HIPAA: standardizes health administrative processes and specifies handling of electronic health data
+        - PCI DSS: international standard for handling of payment card data
+        - EPMS: Australian specification for email communications
+        - FISMA: requires federal agencies to develop, document, and maintain information security programs which protect agency information and systems
+        - ISO/IEC 27001
+        - NERC CIP: specifies mandatory security requirements for registered entities that utilize Bulk Eletric Systems (BES)
+        - PDP Law: Indonesia's first data protection law which balances individuals' rights with organizations **legitmate** needs
+        - ... (there's like 4 more pages)
+    - Knowledge resources:
+        - Blog
+        - Webinars
+        - Datasheets
+        - Guides
+        - Vulnerability research
+        - Advisories
+        - [Glossary](https://www.fortra.com/glossary)
+    - Customers (3):
+        1. Uber
+        2. Ebay
+        3. Apple
+    - Awards/Recognitions:
+        - Cybersecurity Excellence Awards - Best Data Security Company (2026)
+        - Fortra Brand Protection rated "High Performer" (2026)
+        - GoAnywhere MFT rated "Leader" (2026)
+        - GoAnywhere MFT rated "CHAMPION" (on SoftwareReviews)
+- Companies follow compliance frameworks imposed by other countries. Failure to do so will result in a ban applied to the company by the country
+## Module 2 - Continued
