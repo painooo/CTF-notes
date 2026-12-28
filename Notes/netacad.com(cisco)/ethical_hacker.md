@@ -474,3 +474,98 @@
         - GoAnywhere MFT rated "CHAMPION" (on SoftwareReviews)
 - Companies follow compliance frameworks imposed by other countries. Failure to do so will result in a ban applied to the company by the country
 ## Module 2 - Continued
+- Rule of engagement document: specifies what, where, when, and how a security penetration testing engagement should be conducted
+    - Both you and client have to agree on the elements of the engagement
+    - Elements include:
+        - Testing timeline
+        - Location of testing
+        - Time window of the testing
+        - Preferred method of communication
+        - Security controls which may detect or prevent testing
+        - IP addresses or networks where testing will begin
+        - Types of tests allowed & disallowed
+- Timelines ("when") are often created with Gantt charts and work breakdown structures (WBS)
+- Scoping
+    - One of the most important elements of pre-engagement tasks
+    - One has to identify and document all systems, applications, and networks which are tested & determine if there exsits any specific requirements or qualifications for the test
+    - Broader scope = more skills & requirements needed
+    - Scope & documents should specify what type of network is to be tested
+- Types of application programming interfaces (APIs)
+    - (One may be hired to assess applications which uses different APIs)
+    - > Having a good reference of what a specific API supports can be very useful
+    - [Simple Object Access Protocol (SOAP)](https://www.w3.org/TR/soap/)
+        - Relies on XML & related schemas
+        - XML-based specifications are managed by XML Schema Definition (XSD) documents
+    - [Swagger (OpenAPI)](https://swagger.io/)
+        - A modern framework of API documentation and development (now the basis of [OpenAPI Specification [OAS]](https://github.com/OAI/OpenAPI-Specification))
+            - Used in representional state transfer (REST) APIs (REST or RESTful APIs are the most common today)
+    - [Web Services Description Language (WSDL)](https://www.w3.org/TR/wsdl20-primer/)
+        - XML-based
+        - Used to document the functionality of the application
+    - [GraphQL](https://graphql.org/learn/)
+        - Query language for APIs
+        - Server-side runtime for executing queries
+    - [Web Application Description Language (WADL)](https://www.w3.org/submissions/wadl/)
+        - XML-based
+        - Used to describe an application
+- Support resources (one may recieve from client):
+    1. Software development kit (SDK) or devkit
+        - A collection of software development tools that can interact with and deploy frameworks, OSs, or hardware platforms
+        - SDKs help pentesters understand specialized applications and hardware platforms used by the organization
+    2. Source code access
+    3. System and network diagrams
+- **Very important** to.. 
+    1. Document the physical location of where pentesting will be done
+    2. Document Domain Name System (DNS) fully qualified domain names (FQDNs) of applications and assets allowed
+    3. agree and understand whether the test is to demonstrate an external or internal attacker
+    4. Clearly document external & internal targets and scope
+- A pentester must be familiar with any restrictions imposed by third-parties as applications can be hosted in a variety of places
+- Scope creep (*aka* kitchen sink syndrome *aka* requirement creep *aka* function creep): the uncontrolled growth of a project's scope
+- Scope creep happens when there is..
+    1. Poor change management in an engagement
+    2. Ineffective identification of technical and nontechnical requirements
+    3. Poor commnunication
+    - (e.g "a client is satified with current work and may ask for you to perform additional testing")
+- If engaged with a client after a require for proposal (RFP) & additional work is required outside of the RFP or SOW then ask for a new SOW
+- One must understand the target audience for a penetration testing report
+- One must understand the subjects, business units, and others that will be assessed by a penetration testing engagement
+> Time management: a very important aspect of organizing and allocating time to complete different tasks
+(Personally I'd rather plan tasks + steps & do them in order than to be "allocating time" for each task)
+- Questions for understanding target audience:
+    1. What is the entity’s or individual’s need for the report?
+    2. What is the position of the individual who will be the primary recipient of the report within the organization?
+    3. What is the main purpose and goal of the penetration testing engagement and ultimately the purpose of the report?
+    4. What is the individual’s or business unit’s responsibility and authority to make decisions based on your findings?
+    5. Who will the report be addressed to–for example, the information security manager (ISM), chief information security officer (CISO), chief information officer (CIO), chief technical officer (CTO), technical teams, and so on?
+    6.  Who will have access to the report, which may contain sensitive information that should be protected, and whether access will be provided on a need-to-know basis? 
+- Questions for documenting contact info:
+    1. What is the contact information for all relevant stakeholders?
+    2. How will you communicate with the stakeholders?
+    3. How often do you need to interact with the stakeholders?
+    4. Who are the individuals you can contact at any time if an emergency arises?
+- One should also ask for a method of secure bulk data transfer or storage
+- One should also exchange PGP or S/MIME keys for secure email exchange
+- Questions regarding budget & return on investment (ROI)
+    - From client:
+        1. How do I explain the overall cost of penetration testing to my boss?
+        2. Why do we need penetration testing if we have all these security technical and nontechnical controls in place?
+        3. How do I build in penetration testing as a success factor?
+        4. Can I do it myself?
+        5. How do I calculate the ROI for the penetration testing engagement?
+    - Additional:
+        1. How do I account for all items of the penetration testing engagement to avoid going over budget?
+        2. How do I do pricing?
+        3. How can I clearly show ROI to my client?
+- It is important for both client & pentester to understand that pentesting itself won't guarantee the overall security of a company
+- Pentesters need to implement clear & achievable strategies for mitigating vulnerabilities found
+- Strategies: unknown & known
+    - Unknown-Environment Testing
+        - Black Box
+        - Limited info
+        - Allows for defense exercises to take place
+    - Known-Environment Testing
+        - White Box
+        - Lots of info
+        - Goal is to identify as many vulnerabilities as possible
+#### Lab #6 - Pre-Engagement Scope and Planning
+
