@@ -568,4 +568,112 @@
         - Lots of info
         - Goal is to identify as many vulnerabilities as possible
 #### Lab #6 - Pre-Engagement Scope and Planning
+- Topology
+![topology](./images/topology.png)
+- Addressing Table - Data Center
+| Servers | VLAN | IP Address | Subnets |
+|---|---|---|---|
+| Administration | 2-5 | 172.24.1.0/24 | (4) 255.255.255.192 |
+| Amazon Support | 10-25 | 172.25.0.0/16 | (11) 255.255.252.0 |
+| Operations | 50-55 | 172.26.0.0/21 | (5) 255.255.255.0 |
+| Logistics | 80-85 | 172.27.0.0/21 | (5) 255.255.255.0 |
+| Management | 100-110 | 172.30.0.0/16 | various as needed |
+- Addressing Table - LAN
+| Department | VLAN | IP Address | Subnet Mask |
+|---|---|---|---|
+| Administration | 120 | 172.16.1.0 | 255.255.255.0 |
+| Finance | 130 | 172.16.4.0 | 255.255.255.0 |
+| Information Technology | 140 | 172.16.8.0 | 255.255.255.0 |
+| Warehouse | 150 | 172.16.12.0 | 255.255.255.0 |
+| Customer Service | 160 | 172.16.16.0 | 255.255.255.0 |
+| Shipping | 170 | 172.16.20.0 | 255.255.255.0 |
+- Background/Scenerio
+    - Primarily an online retail enterprise
+    - Customer-facing sites are hosted on Amazon
+    - Internal services are handled internally
+    - Local data center in Houston (which supports manufacturing and warehouse facilities)
+    - 25 servers in 3 clusters (administration, operation, and logistics + a cluster to support their Amazon storefront)
+        - Remote access is through SSL or IPsec VPN
+    - 2 ISP to connect w/ internet, 1 is primarily for communication with Amazon
+    - Is concerned with ransomware attack targeting production inventory system
+    - Systems supporting warehouse & shipping exist in the data center under operations & logistics clusters
+            - Access to systems is restricted to admin staff, IT, and inventory control clerks
+            - Inventory control systems is supported by Microsoft SQL Server DB
+                - SQL DB is housed on a seperate SAN that is connected to warehouse & production
+    - **No testing on datacenter clusters w/ Amazon storefront data (identified in diagram) & inventory**
+    - **We need to test security controls to ensure that an attack who obtains end-user account and a computer within the warehouse cannot obtain administrator to any servers or DB**
+        - Testing should include checking whether services & software are up-to-date w/ no known vulnerability
+    - We recieve internal access through isolated VLAN within the IT department to perform testing
+    - There exists a firewall within integrated IDS seperating data center from LAN
+        - Within the data center, each server has it's own local firewall
+        - Internal DNS provided by Microsoft AD services
+        - External DNS is a Linux server in a seperate DMZ
+        - External access to operations & logistics clusters are limited to employees w/ a VPN
+        - No HTTP access to clusters
+        - Servers in operations & logistics don't get internet access except to perform automatic updates
+    - We recieve a developmental MSSQL Server mirrored of the actual data base to test on
+    - Disruptions should be kept to minimum
+        - Testing should start during normal maintenance windows
+        - 2AM-6AM Friday, Saturday, and Sunday
+        - Non-disruptive tests may be ran during business hours
+    - Limited personnel will know of the test (only IT director and staff responsible for monitoring operations & logistics systems)
+    - We are provided with a list of emails as they are worried about successful social engineering attacks
+    - Engagement will begin two weeks from contract signing and a final report is expected within 60 days
+    - Primary contacts: IT director, warehouse manager, and operations manager
+    - Schedule a weekly update report and teleconference to inform them on progress and interim findings
+- Scope Worksheet (PT1):
+    1. What are the client's biggest security concerns? **Ransomware attacks targeting producting inventory systems**
+    2. What specific server clusters, network address ranges, or applications should be tested? **MSSQL Server DB, operations (172.26.0.0/21)& logistics (172.27.0.0/21) clusters**
+    3. What specific server clusters, network address ranges, or applications should explicitly NOT be tested? **Amazon Support services (172.25.0.0/16), Adminstration cluster (172.24.1.0/24), LAN addresses**
+    4. Will the test be performed against a live production environment or a test environment? **Both, DB testing is on test & rest is on production**
+    5. Will the penetration test include internal network testing? If so, how will access be obtained? **Yes, access is given to us through an isolated VLAN**
+    6. Are client/end-user systems included in the scope? If so, how may clients will be leveraged? **No**
+    7. Is social engineering permitted? If so, is it limited? **Yes, but it's limited to warehouse & operations staff**
+    8. Are Denial of Service and other disruptive attacks allowed? If so, are there limits to when disruptive tests can be performed? **Yes, limited to maintenance windows**
+    9. Are employees aware of the testing and the timeframe when it will occur? **Only some employees**
+    10. Where is the client data center physically located? **Houston**
+- Determine ROE (PT2)
+    - Testing Timeline : **start in two weeks, report within 60 days**
+    - Location of Testing : **houston data center**
+    - Time windows for testing (times of day) : **disruptive tests - 2am to 6am on Friday, Saturday, and Sunday, Normal tests - Business hours** 
+    - Preferred method of communication : **teleconference & weekly update reports**
+    - Security controls which could possible detect or prevent testing : **firewalls within integrated IDS, local firewalls on every server**
+    - Sensitive data handling : **signed NDA**
+    - IP address or networks where testing will originate : **starts in an isolated VLAN within IT department**
+    - Allowed & disallowed tests: **allowed to test operations & logistics clusters, and test MSSQL Server duplicate - not allowed to test admin & Amazon clusters + LAN networks. Social engineering is limited to certain individuals**
+    - Client contacts : IT director, warehouse manager, operations manager
+#### Lab #7 - Create a Pentesting Agreement
+1. Research pentesting contracts, SoW, and agreements
+    - [Scott + Scott LLP](https://scottandscottllp.com/wp-content/uploads/2024/01/Service-Attachment-for-Penetration-Testing.pdf)
+    - [Eyecon](https://arhmfaculty.github.io/Portfolio/documents/PenTesting%20Agreement.pdf)
+    - [Maryland Department of Information Technology](https://doit.maryland.gov/services/cybersecurity/Documents/DoIT_Service_Agreement_Cybersecurity_Assessments_Penetration_Testing_1_2025.pdf)
+    - [IWEBBS LLC](https://www.cyberstalin.com/wp-content/uploads/2024/07/Penetration-Testing-Agreement.pdf)
+2. Develop a pentesting agreement
+    - Parties:
+        - This contract is between Pentesting LLC (hereinafter referred to as the "Provider") and Jimbob Fishing (hereinafter referred to as the "client") for the pentesting services provided by Provider
+    - Scope of work:
+        - The Provider will conduct penetration testing on WebApps and any additional agreed components detailed in a seperate document. Utilizing methodologies which include (and not limited to): SQLi Attacks, XSS, CSRF, etc. At the end of testing, the Provider will provide the Client with a final report
+        - The Client will provide a secure, isolated environment and any dummy logins for testing purposes
+    - The client agrees to:
+        - Inform appropriate employees as to allow pentesting to continue without interruption
+        - Provide access to worksite at agreed times
+        - Provide, at agreed times, ID badges, security clearance, parking, etc
+        - Provide methods of communication
+    - Timeframe:
+        - Penetration testing will begin two weeks after signing of contract
+        - Each week the Provider will provide the Client with weekly reports on progress and findings
+        - The Client should expect a final report within 70 days of starting
+    - Fees, billing, and payment details
+        - Payment shall be made in full up front
+    - Termination of contract
+        - By the Client: if Provider fails to deliver weekly reports or Provider is unable to perform business operations
+        - By the Provider: if Provider chooses to terminate contract then all payment shall be refunded to Client
+        - Mutually: If both parties agree to terminate the contract
+3. Bonus - List Additional Sections
+    1. Exclusions
+    2. Disclaimer
+    3. Governing Law
+    4. Liability
+    5. Confidentiality
+## Module 2 - Continued
 
