@@ -676,4 +676,66 @@
     4. Liability
     5. Confidentiality
 ## Module 2 - Continued
-
+- Terms
+    1. Background checks for penetration testing teams
+        - A client may request teams undergo background checks. Organizations may request these to feel more comfortable with the teams or to ensure that the testers has appropriate credentials to secure their systems
+    2. Adherence to the specific scope of engagement
+        - Organizations may create a "allow list" and "deny list"
+        - "allow list": a list of applications, services, and networks that are in scope and should be tested
+        - "deny list": a list of applications, services, and entworks that are not in scope and shouldn't be tested
+        - Critical rules one must always obey
+    3. Identification of criminal activity and immediate reporting of breaches/criminal activities
+        - Sometimes one may find an attacker who had already compromised the systems of the client. In this case, we identify the attacker and report them immediately
+    4. Limiting the use of tools to a particular engagement
+        - Certain engagements may disallow the use of certain tools, for legal reasons or due to the nature of those tools (which could break something)
+    5. Limiting invasiveness based on scope
+        - After the scope of agreed upon, the penetration tester could perform active or passive reconnaissance to identify targets
+        - Some tools may be extremely disruptive to the clients system. One should always limit the verbosity and invasiveness of test and tools based on scope
+    6. Confidentiality of data/information
+        - Findings of a penetration test must be protected and kept confidential
+        - Findings leaked may cause lots of damage to client in the wrong hands
+    7. Risks to the professional
+        - If one doesn't adhere to best practices and laws then they may be subject to fees or fines and even criminal charges
+        - Companies and individuals conducting professional penetration testing often have at least a general business liability insurance
+        - One needs to know about the risks to your business and best way to protect against them
+> A good cybersecurity governance program examines an organization's environment, operations, culture, and threat landscape
+- In order to have a strong cybersecurity program, we need to ensure that business objectives take into account risk tolerance and policies are enforced and adopted
+    - Risk tolerance: is how much undesirable outcome a risk-take is willing to take for potential rewards
+    - Risk-taking can be beneficial and is often necessary for advancement
+    - Risk management: the process of determining risk tolerance, calculating the current level of risk (risk assessment), accepting the level of risk (risk acceptance), or taking steps to reduce it (risk mitigation)
+#### Lab #8 - Personal Code of Conduct
+1. Research utiliarian ethics
+    - Take actions which leads to the greatest good for the greatest number
+2. Research the rights approach to ethical decision making.
+    - Idea that we have to take in consideration how the action affects the rights of people
+3. Research the common good approach to ethical decision making
+    - Actions taken should have a shared benefits across everyone in the community
+4. Research the fairness or justice approach to ethical decision making
+    - Actiosn taken should be fair & equal to everyone
+5. Research code of ethics (make list of 10 from most important to least)
+    1. Avoid harm
+    2. Treat information stored on the computer as seriously as written or spoken words.
+    3. Respect privacy
+    4. Honor confidentiality
+    5. Respect the rights of others
+    6. Respect people's works
+    7. Be honest & trustworthy
+    8. Comply with laws (includes doing no harm with computers)
+    9. Respect the rights of people
+    10. Foster a safe community
+    
+6. Create own code of ethics (make list of 10 from most important to least)
+    1. I will not use the computer for harm
+    2. I will respect people's privacy
+    3. I will honor confidentiality
+    4. I will comply will laws
+    5. I will respect the works of others (and thus not plagarise it) 
+    6. I will be honest & trustworthy
+    7. I will not use another persons computer without prior permission
+    8. I will respect the rights of others
+    9. I will treat information on a computer as if it were written or spoken
+    10. I will consider the consequences of actions
+7. Is there a cybersecurity incident that you know of in which a company was accused of acting unethically? If not, search the internet for an example of this. Explain.
+    - I don't know of an incident, but upon research I found that companies Unisys, Avaya, Check Point, and Mimecast downsized the threat of an existing attacker in their clients systems. Describing the attacker as "hypothetical" or had accessed limited amounts of information despite knowing more.
+8. Based on your list of code of ethics, what is the most challenging item in your list to follow?
+    - #10, takes time buts that's really it
