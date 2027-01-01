@@ -571,6 +571,7 @@
 - Topology
 ![topology](./images/topology.png)
 - Addressing Table - Data Center
+
 | Servers | VLAN | IP Address | Subnets |
 |---|---|---|---|
 | Administration | 2-5 | 172.24.1.0/24 | (4) 255.255.255.192 |
@@ -578,7 +579,9 @@
 | Operations | 50-55 | 172.26.0.0/21 | (5) 255.255.255.0 |
 | Logistics | 80-85 | 172.27.0.0/21 | (5) 255.255.255.0 |
 | Management | 100-110 | 172.30.0.0/16 | various as needed |
+
 - Addressing Table - LAN
+
 | Department | VLAN | IP Address | Subnet Mask |
 |---|---|---|---|
 | Administration | 120 | 172.16.1.0 | 255.255.255.0 |
@@ -587,6 +590,7 @@
 | Warehouse | 150 | 172.16.12.0 | 255.255.255.0 |
 | Customer Service | 160 | 172.16.16.0 | 255.255.255.0 |
 | Shipping | 170 | 172.16.20.0 | 255.255.255.0 |
+
 - Background/Scenerio
     - Primarily an online retail enterprise
     - Customer-facing sites are hosted on Amazon
